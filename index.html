@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Comunicado Interativo | Reparo do Elevador</title>
+  <meta name="description" content="Comunicado interativo para explicar de forma simples o orçamento, desconto, economia no contrato e necessidade técnica do reparo do elevador." />
+  <meta property="og:title" content="Comunicado Interativo | Reparo do Elevador" />
+  <meta property="og:description" content="Entenda de forma clara os valores, a economia mensal e por que o reparo do elevador é importante para o condomínio." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-2: #f8fbff;
+      --ink: #172033;
+      --muted: #5f6f86;
+      --line: #dbe4f0;
+      --line-2: #c7d6e8;
+      --primary: #103b66;
+      --primary-2: #1e6eea;
+      --primary-3: #e9f2ff;
+      --good: #117342;
+      --good-bg: #eaf8f0;
+      --warn: #a36200;
+      --warn-bg: #fff5df;
+      --danger: #a7352b;
+      --danger-bg: #fff0ee;
+      --shadow: 0 22px 60px rgba(16, 59, 102, 0.13);
+      --shadow-soft: 0 14px 34px rgba(16, 59, 102, 0.09);
+      --radius: 26px;
+      --radius-md: 18px;
+      --radius-sm: 14px;
+      --max: 1160px;
+      --progress-h: 36px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding-top: calc(var(--progress-h) + env(safe-area-inset-top));
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(30, 110, 234, 0.18), transparent 32rem),
+        radial-gradient(circle at 92% 12%, rgba(17, 115, 66, 0.12), transparent 26rem),
+        linear-gradient(180deg, #f9fbff 0%, var(--bg) 48%, #eef4fb 100%);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    .fixed-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 150;
+      background: rgba(255, 255, 255, 0.98);
+      padding-top: env(safe-area-inset-top);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(219, 228, 240, 0.95);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 8px 22px rgba(16, 59, 102, 0.08);
+    }
+
+    .fixed-progress-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      min-height: var(--progress-h);
+      padding: 7px 18px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      white-space: nowrap;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .fixed-progress-inner strong {
+      color: var(--good);
+      font-size: 13px;
+    }
+
+    .progress-track {
+      height: 5px;
+      width: 100%;
+      background: #dbe7f5;
+      overflow: hidden;
+    }
+
+    .progressbar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary-2), var(--good));
+      box-shadow: 0 0 18px rgba(30, 110, 234, 0.5);
+      transition: width .18s ease;
+    }
+
+    .topbar {
+      position: sticky;
+      top: calc(var(--progress-h) + env(safe-area-inset-top));
+      z-index: 100;
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      background: rgba(243, 246, 251, 0.88);
+      border-bottom: 1px solid rgba(219, 228, 240, 0.9);
+    }
+
+    .nav {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      min-width: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 auto;
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow: 0 14px 26px rgba(30, 110, 234, 0.2);
+      flex: 0 0 auto;
+    }
+
+    .brand-text {
+      display: grid;
+      line-height: 1.12;
+      min-width: 0;
+    }
+
+    .brand-text span,
+    .brand-text small {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .brand-text small {
+      color: var(--muted);
+      font-weight: 700;
+      letter-spacing: 0;
+      font-size: 12px;
+    }
+
+    .menu-button {
+      display: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 10px 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(16, 59, 102, 0.08);
+      flex: 0 0 auto;
+    }
+
+    .links {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .links a,
+    .links button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .links a:hover,
+    .links button:hover,
+    .links a:focus-visible,
+    .links button:focus-visible {
+      outline: none;
+      color: var(--primary);
+      background: var(--primary-3);
+    }
+
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 52px 18px 24px;
+      display: grid;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #c9d8ee;
+      color: var(--primary);
+      background: #ebf3ff;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-weight: 800;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    h1 {
+      font-size: clamp(34px, 5vw, 62px);
+      line-height: 0.98;
+      letter-spacing: -0.055em;
+      margin-bottom: 18px;
+      color: #0e2e51;
+    }
+
+    h2 {
+      font-size: clamp(26px, 3.2vw, 42px);
+      line-height: 1.06;
+      letter-spacing: -0.04em;
+      margin-bottom: 12px;
+      color: #102f52;
+    }
+
+    h3 {
+      font-size: 20px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      color: #102f52;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 720px;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 22px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 18px;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid rgba(30, 110, 234, 0.28);
+      outline-offset: 3px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow: 0 18px 34px rgba(30, 110, 234, 0.25);
+    }
+
+    .btn-secondary {
+      color: var(--primary);
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 28px rgba(16, 59, 102, 0.08);
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(219, 228, 240, 0.92);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding: 18px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -90px -70px auto auto;
+      width: 190px;
+      height: 190px;
+      background: radial-gradient(circle, rgba(30, 110, 234, 0.18), transparent 68%);
+      pointer-events: none;
+    }
+
+    .status-card {
+      position: relative;
+      z-index: 1;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #ffffff, #f7fbff);
+      border: 1px solid var(--line);
+      padding: 22px;
+    }
+
+    .mini-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 8px;
+    }
+
+    .big-money {
+      font-size: clamp(34px, 4.8vw, 54px);
+      line-height: 1;
+      letter-spacing: -0.055em;
+      font-weight: 950;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .money-note {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .score {
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 14px;
+    }
+
+    .score strong {
+      display: block;
+      font-size: 22px;
+      color: var(--ink);
+      letter-spacing: -0.03em;
+    }
+
+    .score span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 18px;
+    }
+
+    .section {
+      margin: 20px 0 34px;
+      scroll-margin-top: 96px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--primary);
+      background: var(--primary-3);
+      border: 1px solid #cfe0f7;
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      max-width: 760px;
+      margin-bottom: 0;
+    }
+
+    .journey {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 18px 0 4px;
+    }
+
+    .journey-card {
+      position: relative;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      min-height: 170px;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .journey-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .journey-number {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 950;
+      margin-bottom: 14px;
+    }
+
+    .journey-card p {
+      color: var(--muted);
+      margin-bottom: 0;
+      font-size: 14px;
+    }
+
+    .panel {
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .panel-padding {
+      padding: 22px;
+    }
+
+    .tabbar {
+      display: flex;
+      gap: 8px;
+      padding: 10px;
+      background: #edf4fc;
+      border-bottom: 1px solid var(--line);
+      overflow-x: auto;
+    }
+
+    .tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .tab.active {
+      background: #fff;
+      color: var(--primary);
+      border-color: var(--line);
+      box-shadow: 0 8px 18px rgba(16, 59, 102, 0.07);
+    }
+
+    .tab-panel {
+      display: none;
+      padding: 22px;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+    }
+
+    .info-card {
+      border-radius: 20px;
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 18px;
+      box-shadow: 0 10px 24px rgba(16, 59, 102, 0.06);
+    }
+
+    .info-card .icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: var(--primary-3);
+      color: var(--primary);
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    .info-card strong {
+      display: block;
+      font-size: 22px;
+      letter-spacing: -0.03em;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .info-card span,
+    .info-card p {
+      color: var(--muted);
+      margin-bottom: 0;
+      font-size: 14px;
+    }
+
+    .finance-layout {
+      display: grid;
+      grid-template-columns: 0.98fr 1.02fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .scenario-box {
+      border-radius: var(--radius);
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .discount-picker {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0 16px;
+    }
+
+    .choice {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--muted);
+      border-radius: 18px;
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: border .18s ease, transform .18s ease, background .18s ease;
+    }
+
+    .choice:hover {
+      transform: translateY(-2px);
+    }
+
+    .choice.active {
+      border-color: #9fc3f8;
+      background: #edf5ff;
+      color: var(--primary);
+    }
+
+    .choice strong {
+      display: block;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+    }
+
+    .choice span {
+      font-size: 13px;
+    }
+
+    .calc-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      border-radius: 16px;
+      padding: 13px 14px;
+    }
+
+    .calc-row span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .calc-row strong {
+      text-align: right;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+
+    .calc-row.highlight {
+      border-color: #a8c7fa;
+      background: #edf5ff;
+    }
+
+    .calc-row.good {
+      border-color: #b5e4c8;
+      background: var(--good-bg);
+    }
+
+    .explain-box {
+      border-radius: var(--radius);
+      border: 1px solid #cfe0f7;
+      background: linear-gradient(180deg, #f8fbff, #ffffff);
+      padding: 20px;
+    }
+
+    .formula {
+      border-radius: 18px;
+      background: #0f2e4f;
+      color: #fff;
+      padding: 16px;
+      margin: 14px 0;
+      overflow-x: auto;
+    }
+
+    .formula code {
+      white-space: nowrap;
+      font-size: 15px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 800;
+    }
+
+    .note {
+      border-radius: 18px;
+      border: 1px solid #efd18e;
+      background: var(--warn-bg);
+      padding: 15px;
+      color: #6b4300;
+      font-size: 14px;
+    }
+
+    .note.good {
+      border-color: #aadfbe;
+      background: var(--good-bg);
+      color: #0a5d31;
+    }
+
+    .note.danger {
+      border-color: #efb7b2;
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .parts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .part-card {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      min-height: 260px;
+    }
+
+    .part-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .part-icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      background: var(--primary-3);
+      color: var(--primary);
+      font-size: 22px;
+      flex: 0 0 auto;
+    }
+
+    .part-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .part-card button {
+      margin-top: auto;
+      border: 1px solid var(--line);
+      color: var(--primary);
+      background: #fff;
+      border-radius: 999px;
+      padding: 10px 12px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .part-extra {
+      display: none;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 14px;
+      border-top: 1px dashed var(--line-2);
+      padding-top: 12px;
+    }
+
+    .part-card.open .part-extra {
+      display: block;
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 12px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 12px;
+      align-items: start;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 9px 20px rgba(16, 59, 102, 0.05);
+    }
+
+    .timeline-dot {
+      width: 42px;
+      height: 42px;
+      border-radius: 15px;
+      background: var(--primary-3);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-weight: 950;
+    }
+
+    .timeline-item p {
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    .accordion {
+      display: grid;
+      gap: 10px;
+    }
+
+    .acc-item {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .acc-button {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      color: var(--ink);
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .acc-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--primary-3);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      transition: transform .18s ease;
+    }
+
+    .acc-content {
+      display: none;
+      padding: 0 18px 16px;
+      color: var(--muted);
+    }
+
+    .acc-item.open .acc-content {
+      display: block;
+    }
+
+    .acc-item.open .acc-icon {
+      transform: rotate(45deg);
+    }
+
+    .decision {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .decision-main {
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, #103b66, #1e6eea);
+      color: #fff;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .decision-main::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      right: -85px;
+      bottom: -90px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .decision-main h2 {
+      color: #fff;
+    }
+
+    .decision-main p {
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 720px;
+    }
+
+    .decision-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .decision-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.1);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .decision-item strong {
+      color: #fff;
+    }
+
+    .floating-next {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 70;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 16px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      font-weight: 950;
+      cursor: pointer;
+      box-shadow: 0 18px 34px rgba(30, 110, 234, 0.3);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .footer {
+      padding: 26px 18px 90px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity .45s ease, transform .45s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+
+
+    .hero > *,
+    .wrap > *,
+    .panel,
+    .hero-card,
+    .status-card,
+    .scenario-box,
+    .explain-box,
+    .info-card,
+    .journey-card,
+    .part-card,
+    .timeline-item,
+    .decision-main {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .btn,
+    .choice,
+    .part-card button,
+    .acc-button,
+    .menu-button,
+    .floating-next {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @supports (-webkit-touch-callout: none) {
+      .fixed-progress,
+      .topbar {
+        transform: translateZ(0);
+      }
+    }
+
+    @media (max-width: 920px) {
+      .hero,
+      .finance-layout,
+      .decision {
+        grid-template-columns: 1fr;
+      }
+
+      .journey,
+      .summary-grid,
+      .parts-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav {
+        align-items: center;
+        padding: 11px 14px;
+      }
+
+      .menu-button {
+        display: inline-flex;
+      }
+
+      .links {
+        display: none;
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        top: calc(100% + 8px);
+        padding: 10px;
+        border-radius: 22px;
+        border: 1px solid var(--line);
+        background: #fff;
+        box-shadow: var(--shadow);
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .links.open {
+        display: flex;
+      }
+
+      .links a,
+      .links button {
+        text-align: left;
+        width: 100%;
+        border-radius: 14px;
+      }
+
+      .hero {
+        padding-top: 34px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .score-grid,
+      .journey,
+      .summary-grid,
+      .parts-grid,
+      .discount-picker {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .tab-panel,
+      .panel-padding {
+        padding: 16px;
+      }
+
+      .calc-row {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .calc-row strong {
+        text-align: left;
+      }
+
+      .floating-next {
+        left: 18px;
+        right: 18px;
+        justify-content: center;
+      }
+    }
+
+
+
+    @media (max-width: 480px) {
+      :root {
+        --progress-h: 34px;
+        --radius: 22px;
+        --radius-md: 16px;
+      }
+
+      .fixed-progress-inner {
+        padding-left: 14px;
+        padding-right: 14px;
+        font-size: 12px;
+      }
+
+      .fixed-progress-inner strong {
+        font-size: 12px;
+      }
+
+      .brand-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 13px;
+      }
+
+      .brand-text > span {
+        font-size: 14px;
+        max-width: 155px;
+      }
+
+      .brand-text small {
+        font-size: 11px;
+        max-width: 155px;
+      }
+
+      .menu-button {
+        padding: 8px 11px;
+        font-size: 13px;
+      }
+
+      .hero {
+        padding: 28px 14px 18px;
+        gap: 18px;
+      }
+
+      .wrap {
+        padding: 14px;
+      }
+
+      h1 {
+        font-size: 30px;
+        line-height: 1.05;
+        letter-spacing: -0.04em;
+      }
+
+      h2 {
+        font-size: 25px;
+        line-height: 1.12;
+      }
+
+      h3 {
+        font-size: 18px;
+      }
+
+      .lead {
+        font-size: 16px;
+      }
+
+      .badge,
+      .section-kicker {
+        max-width: 100%;
+        white-space: normal;
+      }
+
+      .hero-card,
+      .status-card,
+      .scenario-box,
+      .explain-box,
+      .panel-padding,
+      .tab-panel,
+      .decision-main {
+        padding: 16px;
+      }
+
+      .big-money {
+        font-size: 35px;
+        letter-spacing: -0.04em;
+      }
+
+      .score strong {
+        font-size: 19px;
+      }
+
+      .score span,
+      .journey-card p,
+      .part-card p,
+      .part-extra,
+      .info-card span,
+      .info-card p {
+        font-size: 13px;
+      }
+
+      .journey-card,
+      .part-card {
+        min-height: auto;
+      }
+
+      .calc-row {
+        padding: 12px;
+      }
+
+      .formula {
+        margin-left: -2px;
+        margin-right: -2px;
+        padding: 14px;
+      }
+
+      .formula code {
+        font-size: 13px;
+      }
+
+      .floating-next {
+        left: 14px;
+        right: 14px;
+        bottom: calc(14px + env(safe-area-inset-bottom));
+      }
+
+      .footer {
+        padding-bottom: calc(92px + env(safe-area-inset-bottom));
+      }
+    }
+
+    @media print {
+      .fixed-progress,
+      .topbar,
+      .floating-next,
+      .hero-actions,
+      .part-card button,
+      .tabbar {
+        display: none !important;
+      }
+
+      body {
+        background: #fff;
+        padding-top: 0;
+      }
+
+      .hero,
+      .wrap {
+        max-width: 100%;
+      }
+
+      .hero,
+      .finance-layout,
+      .decision,
+      .journey,
+      .summary-grid,
+      .parts-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .tab-panel {
+        display: block !important;
+      }
+
+      .panel,
+      .info-card,
+      .part-card,
+      .scenario-box,
+      .decision-main {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="fixed-progress" aria-label="Progresso de leitura">
+    <div class="fixed-progress-inner">
+      <span>Progresso de leitura</span>
+      <strong id="readPercent">0%</strong>
+    </div>
+    <div class="progress-track" aria-hidden="true"><div class="progressbar" id="progressbar"></div></div>
+  </div>
+
+  <header class="topbar">
+    <nav class="nav" aria-label="Navegação principal">
+      <div class="brand" aria-label="Comunicado do elevador">
+        <span class="brand-icon" aria-hidden="true">↕</span>
+        <span class="brand-text">
+          <span>Reparo do Elevador</span>
+          <small>Explicação rápida e transparente</small>
+        </span>
+      </div>
+      <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <div class="links" id="navLinks">
+        <a href="#resumo">Resumo</a>
+        <a href="#valores">Valores</a>
+        <a href="#pecas">Peças</a>
+        <a href="#prazo">Prazo</a>
+        <a href="#decisao">Conclusão</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="reveal">
+        <div class="badge">Comunicado ao condomínio</div>
+        <h1>Entenda o reparo do elevador de forma simples e transparente.</h1>
+        <p class="lead">Organizamos os valores, o desconto, a economia no contrato de manutenção e a explicação técnica das peças em uma sequência clara, visual e interativa.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#resumo">Começar pelo resumo</a>
+          <a class="btn btn-secondary" href="#valores">Ver os números</a>
+        </div>
+      </div>
+
+      <aside class="hero-card reveal" aria-label="Resumo financeiro principal">
+        <div class="status-card">
+          <div class="mini-label">Impacto líquido estimado em 6 meses</div>
+          <div class="big-money" id="heroNetTotal">R$ 5.848,26</div>
+          <p class="money-note">Esse é o valor do reparo com desconto, abatendo a economia gerada pela redução do contrato de manutenção no mesmo período.</p>
+          <div class="score-grid">
+            <div class="score">
+              <strong id="heroNetMonth">R$ 974,71</strong>
+              <span>impacto líquido mensal</span>
+            </div>
+            <div class="score">
+              <strong>2 dias</strong>
+              <span>execução aproximada</span>
+            </div>
+            <div class="score">
+              <strong>R$ 279,97</strong>
+              <span>economia mensal no contrato</span>
+            </div>
+            <div class="score">
+              <strong>até 2 meses</strong>
+              <span>prazo para chegada das peças</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <div class="wrap">
+      <section class="section reveal" id="resumo">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">1. Comece aqui</span>
+            <h2>Resumo em 30 segundos</h2>
+            <p class="section-subtitle">A ideia principal é simples: existe um reparo necessário, houve negociação de desconto e também uma redução no contrato mensal de manutenção.</p>
+          </div>
+        </div>
+
+        <div class="journey" aria-label="Resumo em quatro etapas">
+          <article class="journey-card">
+            <div class="journey-number">1</div>
+            <h3>O orçamento original</h3>
+            <p>O reparo foi orçado em <strong>R$ 9.410,10</strong>.</p>
+          </article>
+          <article class="journey-card">
+            <div class="journey-number">2</div>
+            <h3>O desconto negociado</h3>
+            <p>No cenário com <strong>20% de desconto</strong>, o reparo cai para <strong>R$ 7.528,08</strong>.</p>
+          </article>
+          <article class="journey-card">
+            <div class="journey-number">3</div>
+            <h3>Contrato mais barato</h3>
+            <p>O contrato mensal passaria de <strong>R$ 1.029,97</strong> para <strong>R$ 750,00</strong>, economizando <strong>R$ 279,97/mês</strong>.</p>
+          </article>
+          <article class="journey-card">
+            <div class="journey-number">4</div>
+            <h3>Impacto real</h3>
+            <p>Em 6 meses, a economia abate parte do reparo. O impacto líquido estimado fica em <strong>R$ 974,71/mês</strong>.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section reveal" id="valores">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">2. Valores</span>
+            <h2>Veja o cálculo de forma interativa</h2>
+            <p class="section-subtitle">Clique nos cenários de desconto para visualizar como muda o valor do reparo. O cenário recomendado abaixo considera o desconto de 20%.</p>
+          </div>
+        </div>
+
+        <div class="finance-layout">
+          <div class="scenario-box">
+            <h3>Escolha o cenário de desconto</h3>
+            <p style="color: var(--muted); margin-bottom: 0;">O áudio menciona 15% já obtido e a tentativa de chegar em 20%. Por isso, deixamos os dois cenários para comparação.</p>
+            <div class="discount-picker" role="group" aria-label="Cenários de desconto">
+              <button class="choice" type="button" data-discount="15">
+                <strong>15% de desconto</strong>
+                <span>Cenário conservador</span>
+              </button>
+              <button class="choice active" type="button" data-discount="20">
+                <strong>20% de desconto</strong>
+                <span>Cenário ideal negociado</span>
+              </button>
+            </div>
+            <div class="note">
+              <strong>Ponto de atenção:</strong> no áudio foi mencionada uma economia aproximada de R$ 2.400 em 6 meses. Pelos valores informados, a economia correta é de <strong>R$ 1.679,82</strong> em 6 meses.
+            </div>
+          </div>
+
+          <div class="explain-box" aria-live="polite">
+            <div class="calc-list">
+              <div class="calc-row">
+                <span>Valor original do reparo</span>
+                <strong>R$ 9.410,10</strong>
+              </div>
+              <div class="calc-row">
+                <span>Desconto aplicado</span>
+                <strong id="discountAmount">R$ 1.882,02</strong>
+              </div>
+              <div class="calc-row highlight">
+                <span>Valor do reparo com desconto</span>
+                <strong id="repairWithDiscount">R$ 7.528,08</strong>
+              </div>
+              <div class="calc-row good">
+                <span>Economia mensal no contrato</span>
+                <strong>R$ 279,97</strong>
+              </div>
+              <div class="calc-row good">
+                <span>Economia acumulada em 6 meses</span>
+                <strong>R$ 1.679,82</strong>
+              </div>
+              <div class="calc-row highlight">
+                <span>Impacto líquido total em 6 meses</span>
+                <strong id="netTotal">R$ 5.848,26</strong>
+              </div>
+              <div class="calc-row highlight">
+                <span>Impacto líquido mensal estimado</span>
+                <strong id="netMonthly">R$ 974,71</strong>
+              </div>
+            </div>
+
+            <div class="formula" aria-label="Fórmula do impacto líquido">
+              <code id="formulaText">R$ 7.528,08 - R$ 1.679,82 = R$ 5.848,26 ÷ 6 = R$ 974,71/mês</code>
+            </div>
+
+            <div class="note good">
+              <strong>Importante:</strong> a parcela do reparo em si é diferente do impacto líquido. No cenário de 20%, a parcela do reparo seria <strong id="repairInstallment">R$ 1.254,68</strong>, mas a economia mensal de R$ 279,97 reduz o impacto no caixa para <strong id="impactInstallment">R$ 974,71</strong>.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="pecas">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">3. Parte técnica</span>
+            <h2>Por que esse reparo é importante?</h2>
+            <p class="section-subtitle">As peças citadas não são apenas detalhes: elas estão ligadas à segurança, redução de desgaste, ruído, funcionamento e prevenção de custos maiores no futuro.</p>
+          </div>
+        </div>
+
+        <div class="parts-grid">
+          <article class="part-card">
+            <div class="part-top">
+              <div class="part-icon" aria-hidden="true">🛡️</div>
+              <div>
+                <h3>Buffer / amortecedor</h3>
+                <p>Fica no fundo do poço do elevador e serve para reduzir impacto em situação extrema.</p>
+              </div>
+            </div>
+            <button type="button" class="part-toggle">Entender melhor</button>
+            <div class="part-extra">Foi explicado que essa peça tem vida útil aproximada de 5 anos e, por ser de borracha, perde eficiência com o tempo. A troca foi recomendada pelo desgaste identificado.</div>
+          </article>
+
+          <article class="part-card">
+            <div class="part-top">
+              <div class="part-icon" aria-hidden="true">🔧</div>
+              <div>
+                <h3>Corrediças da cabine e contrapeso</h3>
+                <p>São peças de nylon que ajudam a cabine e o contrapeso a se movimentarem com menos atrito.</p>
+              </div>
+            </div>
+            <button type="button" class="part-toggle">Entender melhor</button>
+            <div class="part-extra">Essas peças ficam entre a estrutura do elevador e as guias. Quando desgastadas, podem gerar ruído, mais atrito e desgaste nas guias, aumentando o risco de orçamento maior no futuro.</div>
+          </article>
+
+          <article class="part-card">
+            <div class="part-top">
+              <div class="part-icon" aria-hidden="true">🧩</div>
+              <div>
+                <h3>Amortecedores dos cabos</h3>
+                <p>Ficam na casa de máquinas e ajudam a amortecer o trabalho dos cabos do elevador.</p>
+              </div>
+            </div>
+            <button type="button" class="part-toggle">Entender melhor</button>
+            <div class="part-extra">Segundo a explicação técnica, se um desses componentes quebrar, o cabo pode perder posição e causar um problema maior, inclusive levando ao desligamento do equipamento.</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section reveal" id="prazo">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">4. Prazo e execução</span>
+            <h2>O que acontece se aprovado?</h2>
+            <p class="section-subtitle">O reparo tem uma etapa de espera pelas peças e depois uma execução relativamente curta.</p>
+          </div>
+        </div>
+
+        <div class="panel panel-padding">
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot">1</div>
+              <div>
+                <h3>Aprovação do reparo</h3>
+                <p>Com a aprovação, a empresa pode dar sequência ao pedido das peças necessárias.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot">2</div>
+              <div>
+                <h3>Prazo das peças</h3>
+                <p>Foi informado prazo de até <strong>2 meses</strong> para chegada de todas as peças.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot">3</div>
+              <div>
+                <h3>Execução do serviço</h3>
+                <p>Após a chegada das peças, o tempo de execução informado é de aproximadamente <strong>2 dias</strong>.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot">4</div>
+              <div>
+                <h3>Contrato mais econômico</h3>
+                <p>Em paralelo, a renegociação do contrato reduz o custo mensal de manutenção e ajuda a compensar parte do reparo.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="duvidas">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">5. Dúvidas rápidas</span>
+            <h2>Perguntas que podem surgir</h2>
+            <p class="section-subtitle">Clique para abrir. A ideia é deixar os pontos mais sensíveis claros antes da decisão.</p>
+          </div>
+        </div>
+
+        <div class="panel panel-padding">
+          <div class="accordion">
+            <div class="acc-item open">
+              <button class="acc-button" type="button">
+                <span>Esse reparo é só preventivo ou é necessário?</span>
+                <span class="acc-icon">+</span>
+              </button>
+              <div class="acc-content">Pela explicação técnica, há peças com vida útil ultrapassada e desgaste identificado. Algumas trocas evitam ruído, atrito, desgaste maior das guias e até parada do equipamento.</div>
+            </div>
+            <div class="acc-item">
+              <button class="acc-button" type="button">
+                <span>Por que aproveitar para trocar mais de uma peça?</span>
+                <span class="acc-icon">+</span>
+              </button>
+              <div class="acc-content">A explicação dada foi que aproveitar a mão de obra no mesmo serviço pode evitar novo orçamento relevante no próximo ano ou nos anos seguintes.</div>
+            </div>
+            <div class="acc-item">
+              <button class="acc-button" type="button">
+                <span>O valor de R$ 974,71 é a parcela do conserto?</span>
+                <span class="acc-icon">+</span>
+              </button>
+              <div class="acc-content">Não exatamente. Esse é o impacto líquido mensal estimado, considerando a parcela do reparo menos a economia mensal obtida na redução do contrato de manutenção.</div>
+            </div>
+            <div class="acc-item">
+              <button class="acc-button" type="button">
+                <span>Por que o cálculo não usa R$ 2.400 de economia?</span>
+                <span class="acc-icon">+</span>
+              </button>
+              <div class="acc-content">Porque, com os valores informados, a diferença mensal é R$ 279,97. Em 6 meses, isso soma R$ 1.679,82. O valor de R$ 2.400 foi uma estimativa falada no áudio, mas não fecha com os números apresentados.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="decisao">
+        <div class="decision">
+          <article class="decision-main">
+            <span class="section-kicker" style="background: rgba(255,255,255,.15); color: #fff; border-color: rgba(255,255,255,.25);">Conclusão</span>
+            <h2>Minha leitura: o reparo é justificável.</h2>
+            <p>Diante do desconto negociado, da redução do contrato de manutenção e da explicação técnica das peças, a realização do serviço parece justa e benéfica para o condomínio.</p>
+            <div class="decision-list">
+              <div class="decision-item"><span>✓</span><div><strong>Segurança:</strong> peças ligadas ao funcionamento e proteção do elevador.</div></div>
+              <div class="decision-item"><span>✓</span><div><strong>Prevenção:</strong> troca agora pode evitar danos maiores e nova parada futura.</div></div>
+              <div class="decision-item"><span>✓</span><div><strong>Financeiro:</strong> o desconto e a economia mensal reduzem o impacto no caixa.</div></div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <button class="floating-next" type="button" id="nextButton">Próxima parte →</button>
+  <footer class="footer">
+    Comunicado organizado para facilitar a compreensão dos moradores. Valores baseados nas informações compartilhadas sobre orçamento, desconto, contrato de manutenção, peças e prazo.
+  </footer>
+
+  <script>
+    const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+
+    const values = {
+      original: 9410.10,
+      currentContract: 1029.97,
+      newContract: 750.00,
+      months: 6
+    };
+
+    const state = {
+      discount: 20,
+      sections: ['resumo', 'valores', 'pecas', 'prazo', 'duvidas', 'decisao']
+    };
+
+    function calculate(discount) {
+      const discountAmount = values.original * (discount / 100);
+      const repairWithDiscount = values.original - discountAmount;
+      const monthlySaving = values.currentContract - values.newContract;
+      const totalSaving = monthlySaving * values.months;
+      const netTotal = repairWithDiscount - totalSaving;
+      const netMonthly = netTotal / values.months;
+      const repairInstallment = repairWithDiscount / values.months;
+      return { discountAmount, repairWithDiscount, monthlySaving, totalSaving, netTotal, netMonthly, repairInstallment };
+    }
+
+    function updateScenario(discount) {
+      state.discount = discount;
+      const result = calculate(discount);
+      document.querySelectorAll('.choice').forEach(button => {
+        button.classList.toggle('active', Number(button.dataset.discount) === discount);
+      });
+      document.getElementById('discountAmount').textContent = money.format(result.discountAmount);
+      document.getElementById('repairWithDiscount').textContent = money.format(result.repairWithDiscount);
+      document.getElementById('netTotal').textContent = money.format(result.netTotal);
+      document.getElementById('netMonthly').textContent = money.format(result.netMonthly);
+      document.getElementById('heroNetTotal').textContent = money.format(result.netTotal);
+      document.getElementById('heroNetMonth').textContent = money.format(result.netMonthly);
+      document.getElementById('repairInstallment').textContent = money.format(result.repairInstallment);
+      document.getElementById('impactInstallment').textContent = money.format(result.netMonthly);
+      document.getElementById('formulaText').textContent = `${money.format(result.repairWithDiscount)} - ${money.format(result.totalSaving)} = ${money.format(result.netTotal)} ÷ 6 = ${money.format(result.netMonthly)}/mês`;
+    }
+
+    document.querySelectorAll('.choice').forEach(button => {
+      button.addEventListener('click', () => updateScenario(Number(button.dataset.discount)));
+    });
+
+    document.querySelectorAll('.part-toggle').forEach(button => {
+      button.addEventListener('click', () => {
+        const card = button.closest('.part-card');
+        const open = card.classList.toggle('open');
+        button.textContent = open ? 'Mostrar menos' : 'Entender melhor';
+      });
+    });
+
+    document.querySelectorAll('.acc-button').forEach(button => {
+      button.addEventListener('click', () => {
+        const item = button.closest('.acc-item');
+        item.classList.toggle('open');
+      });
+    });
+
+    const menuButton = document.getElementById('menuButton');
+    const navLinks = document.getElementById('navLinks');
+    menuButton.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    const progressbar = document.getElementById('progressbar');
+    const readPercent = document.getElementById('readPercent');
+    function updateProgress() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      progressbar.style.width = percent + '%';
+      readPercent.textContent = Math.round(percent) + '%';
+    }
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+
+    const nextButton = document.getElementById('nextButton');
+    nextButton.addEventListener('click', () => {
+      const current = state.sections.findIndex(id => {
+        const rect = document.getElementById(id).getBoundingClientRect();
+        return rect.top > 120;
+      });
+      const nextIndex = current === -1 ? 0 : current;
+      const targetId = state.sections[Math.min(nextIndex, state.sections.length - 1)];
+      document.getElementById(targetId).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+
+    updateScenario(20);
+  </script>
+</body>
+</html>
